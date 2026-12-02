@@ -89,7 +89,7 @@ export default function WishForm({
         <span className="clue-caption">第一步</span>
       </div>
       <p className="lede">
-        選一樣自己想收到的禮物，拆成用途與名稱，各 2–4 個中文字。名單上只會出現你的暱稱；願望會變成注音暗號，交換那天才揭曉。
+        選一樣自己想收到的禮物，拆成用途與名稱（中文字、不限字數）。名單上只會出現你的暱稱；願望會變成注音暗號，交換那天才揭曉。
       </p>
 
       {closed ? (
@@ -113,24 +113,24 @@ export default function WishForm({
           <div className="pair">
             <label className="field">
               <span>
-                用途 <em>— 2–4 字</em>
+                用途 <em>— 不限字數</em>
               </span>
               <input
                 value={adjective}
                 onChange={(event) => setAdjective(event.target.value)}
-                maxLength={8}
+                maxLength={40}
                 placeholder="保暖"
                 required
               />
             </label>
             <label className="field">
               <span>
-                禮物名稱 <em>— 2–4 字</em>
+                禮物名稱 <em>— 不限字數</em>
               </span>
               <input
                 value={gift}
                 onChange={(event) => setGift(event.target.value)}
-                maxLength={8}
+                maxLength={40}
                 placeholder="電熱毯"
                 required
               />

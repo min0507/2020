@@ -198,12 +198,11 @@ export function clueOf(adjective: string, gift: string): string | null {
   return `${left}/${right}`;
 }
 
-/** A wish word must be 2–4 readable Han characters. */
+/** A wish word must be at least one readable Han character (no upper length cap here). */
 export function validWord(text: string): boolean {
   const readings = read(text);
   return (
-    readings.length >= 2 &&
-    readings.length <= 4 &&
+    readings.length >= 1 &&
     readings.length === [...text.trim()].length &&
     readings.every((reading) => reading.head !== "")
   );

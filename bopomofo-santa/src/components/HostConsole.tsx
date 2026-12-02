@@ -216,7 +216,7 @@ export default function HostConsole({
                     <input
                       value={edit.adjective}
                       onChange={(event) => setEdit({ ...edit, adjective: event.target.value })}
-                      maxLength={8}
+                      maxLength={40}
                       required
                     />
                   </label>
@@ -225,7 +225,7 @@ export default function HostConsole({
                     <input
                       value={edit.gift}
                       onChange={(event) => setEdit({ ...edit, gift: event.target.value })}
-                      maxLength={8}
+                      maxLength={40}
                       required
                     />
                   </label>

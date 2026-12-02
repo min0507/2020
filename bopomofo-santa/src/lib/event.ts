@@ -28,7 +28,8 @@ const scryptAsync = promisify(scrypt) as (
 export const MIN_PARTICIPANTS = 3;
 export const MAX_PARTICIPANTS = 120;
 export const MAX_NAME_LENGTH = 40;
-export const MAX_WORD_LENGTH = 8;
+/** Soft cap against abuse; the form itself is otherwise unlimited. */
+export const MAX_WORD_LENGTH = 40;
 export const MIN_PASSCODE_LENGTH = 8;
 
 export type EventRow = {
@@ -122,8 +123,8 @@ function cleanName(input: unknown): string {
 
 function cleanWord(input: unknown, label: string): string {
   const word = typeof input === "string" ? input.trim() : "";
-  if (word.length > MAX_WORD_LENGTH) throw new AppError(`${label}太長了。`);
-  if (!validWord(word)) throw new AppError(`${label}請填 2–4 個可辨讀的中文字。`);
+  if (word.length > MAX_WORD_LENGTH) throw new AppError(`${label}請在 ${MAX_WORD_LENGTH} 字以內。`);
+  if (!validWord(word)) throw new AppError(`${label}請填可辨讀的中文字。`);
   return word;
 }
 
