@@ -98,15 +98,12 @@ export default function WishForm({
         </p>
       ) : (
         <form onSubmit={submit} className="stack" style={{ gap: 14 }}>
-          <label className="field">
-            <span>
-              姓名或暱稱 <em>— 會顯示在公開名單上</em>
-            </span>
+            <label className="field">
+            <span>姓名或暱稱</span>
             <input
               value={name}
               onChange={(event) => setName(event.target.value)}
               maxLength={40}
-              placeholder="同名的話可以加上隊別"
               required
             />
           </label>
